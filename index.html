@@ -85,8 +85,12 @@ document.getElementById('abrir').onclick=()=>{
   setInterval(()=>{if(!document.hidden)lluvia()},600);
 };
 document.getElementById('latido').onclick=()=>{
-  document.getElementById('secreto').textContent='Que hoy tengas un día tan bonito como tu corazón. 💞';
-  for(let i=0;i<30;i++)setTimeout(lluvia,i*60);
+  const frases=['Que hoy tengas un día tan bonito como tu corazón. 💞','Eres una obra hermosa en las manos de Dios. ✨','Que tu sonrisa nunca se apague. 🌸','Tu valor es mayor que el de las piedras preciosas. 💎','Que la paz de Dios abrace tu corazón. 🕊️','Eres luz, incluso en los días en que no lo notas. 🌟','Que cada sueño que Dios puso en ti florezca. 🌷','El mundo es más bonito porque tú estás en él. 💗','Nunca olvides que eres amada por el Rey. 👑','Que hoy recibas la misma ternura que das. 🤍','Dios tiene cosas lindas preparadas para ti. 🎁','Me alegra mucho que existas, Fernanda. 🌹'];
+  const p=document.getElementById('secreto');
+  const n=Number(p.dataset.n||0);
+  p.textContent=frases[n%frases.length];
+  p.dataset.n=n+1;
+  for(let i=0;i<10;i++)setTimeout(lluvia,i*80);
 };
 </script>
 </body>
